@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siz uchun...</title>
+    <!-- Google Fonts interfeysini estetik qilish uchun -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.75);
+            --accent-color: #e2b474; /* Nafis oltin/qum rang */
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 1.5px, transparent 40px);
+            background-size: 450px 450px, 350px 350px;
+            background-position: 0 0, 50px 50px;
+            animation: backgroundMove 120s linear infinite;
+        }
+
+        @keyframes backgroundMove {
+            0% { background-position: 0 0, 50px 50px; }
+            100% { background-position: 450px 450px, 400px 400px; }
+        }
+
+        /* --- Kirish Ekran (Lock Screen) --- */
+        #lock-screen {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(226, 180, 116, 0.25);
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+            max-width: 420px;
+            width: 90%;
+            transition: all 0.8s ease;
+            z-index: 10;
+        }
+
+        #lock-screen h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.9rem;
+            letter-spacing: 1px;
+        }
+
+        #lock-screen p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(226, 180, 116, 0.35);
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            letter-spacing: 6px;
+            transition: 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(226, 180, 116, 0.35);
+        }
+
+        .error-msg {
+            color: #f87171;
+            font-size: 0.85rem;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+            animation: shake 0.3s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        button.btn-enter {
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 12px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            transition: 0.4s ease;
+        }
+
+        button.btn-enter:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px rgba(226, 180, 116, 0.45);
+        }
+
+        /* --- Maktub Ekrani (Letter Screen) --- */
+        #letter-screen {
+            display: none;
+            opacity: 0;
+            max-width: 800px;
+            width: 90%;
+            padding: 4rem 3rem;
+            margin: 3rem auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(226, 180, 116, 0.18);
+            border-radius: 28px;
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.7);
+            transition: opacity 1.8s ease-in-out;
+            z-index: 5;
+        }
+
+        .letter-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-color);
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 3rem;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .letter-content {
+            line-height: 1.9;
+            font-size: 1.05rem;
+            text-align: justify;
+            color: #f1f5f9;
+        }
+
+        .letter-content p {
+            margin-bottom: 2rem;
+            text-indent: 30px;
+        }
+
+        .highlight-text {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 20px;
+            font-style: italic;
+            color: var(--accent-color);
+            margin: 2.5rem 0;
+            background: rgba(226, 180, 116, 0.04);
+            padding-top: 15px;
+            padding-bottom: 15px;
+            padding-right: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Yurakchalar animatsiyasi */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+            display: none;
+        }
+
+        .heart {
+            position: absolute;
+            background-color: var(--accent-color);
+            opacity: 0.15;
+            display: inline-block;
+            height: 10px;
+            width: 10px;
+            transform: rotate(-45deg);
+            animation: floatUp 8s infinite ease-in;
+        }
+
+        .heart:before, .heart:after {
+            content: "";
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            height: 10px;
+            position: absolute;
+            width: 10px;
+        }
+
+        .heart:before { top: -5px; left: 0; }
+        .heart:after { left: 5px; top: 0; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(-45deg) scale(0.5); opacity: 0; }
+            50% { opacity: 0.35; }
+            100% { transform: translateY(-10vh) rotate(-45deg) scale(1.3); opacity: 0; }
+        }
+
+        /* Mobil qurilmalar uchun moslashtirish */
+        @media (max-width: 600px) {
+            #letter-screen {
+                padding: 2.5rem 1.5rem;
+                margin: 1.5rem auto;
+            }
+            .letter-title {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+            .letter-content {
+                font-size: 0.98rem;
+                line-height: 1.8;
+            }
+            .letter-content p {
+                text-indent: 15px;
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Havodagi Mayin Yurakchalar -->
+    <div class="hearts-container" id="hearts"></div>
+
+    <!-- Kirish Kod Ekran (Lock Screen) -->
+    <div id="lock-screen">
+        <h2>Sirli Sahifa</h2>
+        <p>Ushbu sahifa maxsus inson uchun tayyorlandi. Davom etish uchun 8 xonali maxfiy kodni kiriting.</p>
+        <div class="input-group">
+            <input type="password" id="passcode" maxlength="8" placeholder="••••••••" autocomplete="off">
+        </div>
+        <div class="error-msg" id="error-text">Noto'g'ri kod kiritildi. Qayta urinib ko'ring!</div>
+        <button class="btn-enter" onclick="checkCode()">Kirish</button>
+    </div>
+
+    <!-- Maktub Sahifasi -->
+    <div id="letter-screen">
+        <h1 class="letter-title">Siz uchun...</h1>
+        <div class="letter-content">
+            
+            <p>Bu so‘zlarimni chin dildan, diqqat bilan eshitishingizni xohlayman...</p>
+
+            <p>Ochig‘ini aytaman, sizga hammasi uchun rahmat aytmoqchiman. Menga ishonganingiz va shu ishonchni menga bera olganingiz uchun rahmat. Men siz uchun qo‘limdan kelgan barcha narsani qilishga tayyorman. Bu gaplarim quruq gaplar bo'lib qolib ketmasin, diqqat bilan eshiitng. Bilasiz, maqsadim jiddiy. Sizga erishish uchun har doim Xudodan so‘rab duo qilaman. Agar taqdirimga sizdan boshqasi yozilgan bo'lsa ham siz uchun duo qilishdan to'xtamayman. Chunki duo taqdirni o‘zgartiradi, bunga ishonaman. Sizga birinchi marta yozganimda ham aytgandim: men sizni Alloh uchun yaxshi ko‘raman.</p>
+
+            <p>Ishoning, shu paytgacha hayotimda hech kimni bunchalik sevmaganman, hech kimga bunchalik e’tibor qaratmaganman va hech kimni yo‘qotib qo‘yishdan bunchalik qo‘rqmaganman. Lekin hayotimga kirib keldingiz-u, men mana shu tuyg‘ular uchun, kelajagimiz uchun harakat qilishni boshladim. Sizga aytayotgan bu gaplarim shunchaki emas, hammasi sizga bo‘lgan cheksiz muhabbatimdandir. Sizga va’da berganman: toki nikohimiz bo‘lguniga qadar sizning nomingizga dog‘ tushadigan hech qanday ish qilmayman. Ota-onangiz oldida yuzingiz shuvut bo‘lmasligi uchun ham sizni hammadan sir tutib kelaman, hattoki hozir ham. Bu narsa menga ham ma’qul, chunki men ham sevgan insonimni birovlarga ko‘rsatishdan yoki u haqida gapirishdan hayo qilaman.</p>
+
+            <p>O‘ylaymanki, sizning ham tuyg'ularingiz menga nisbatan salbiy emas. To‘g‘ri, tashqi ko‘rinishim yoki xarakterim siz o‘ylagandek mukammal emasdir, lekin siz uchun hamma narsaga tayyorligimga, qo‘limdan kelgancha harakat qilishimga ishoning. Agar Alloh bizni birga bo‘lishimizni istamaganida, bizni uchrashtirmasdi, bir-birimizni hayotimizga kirib kelishimizga yo‘l qo‘ymasdi. Taqdirimiz bir bo‘lsa, har qanday sinovdan ham birga o‘tamiz. Vaqt ham, o‘rtadagi masofa ham qalblarimizni ajrata olmaydi. Chunki haqiqiy tuyg‘ular taqdir bilan bog‘lanadi. Agar yo‘llarimiz birlashgan bo‘lsa, bu behuda emas, demak biz bir-birimiz uchun yaratilganmiz. Chin dildan duo qilsak, Alloh bizni albatta birga qiladi. Siz bilan kelajagimni qurishni, butun umrimni siz bilan o‘tkazishni qanchalik xohlayotganimni his qilishingizni istardim...</p>
+
+            <p>Endi men o‘qishga ketaman. Sizni bu yerda yolg‘iz tashlab ketaman. Meni eng ko‘p qo‘rqitadigan narsa nima bilasizmi? Xiyonat va yolg‘on. Men sizni bunday qizlardan deb aslo o‘ylamayman, sizni birinchi ko‘rganimdayoq bunga ishonchim komil bo‘lgan. Lekin bu dunyoda shunday insonlar (dugonalar, yaqinlar, kursdoshlar yoki mutlaqo begona odamlar) borki, istalgan odamni yo‘ldan ura olishadi. Meni qo‘rqitadigan narsa ham aynan shu atrof-muhit. Endi sizni qancha vaqtda ko‘rishimni bilmayman — balki 1 oy, balki 3 oydir... Lekin sizdan bitta narsani iltimos qilaman.</p>
+
+            <p>Siz chiroylisiz, tarbiyalasisiz, shu sababli sizni boshqa yigitlar ham yoqtirib qolishi tabiiy. Sizdan iltimos, agar sizga kimdir sevgi izhor qilsa yoki telegram, instagram orqali yozadigan bo‘lsa, buni shu zahotiyoq menga ayting yoki o‘sha zahoti rad javobini bering. Kerak bo‘lsa "dadamga aytib beraman" deb qo‘rqitib bo‘lsa ham ularni uzoqlashtiring. Men sizni yo‘qotib qo‘yishdan, hozirgi zamondagi qaysidur yolg‘onchi, o‘z manfaati uchun yuradigan bolalarga aldanib qolishingizdan qo‘rqaman. O‘zingiz ham menga ishonuvchan ekanligingizni aytgansiz, xavotirim shundan. Menga va’da bering: mana shunday holatlar bo‘lsa, mendan yashirmay, yolg‘on gapirmay, tezda menga aytasiz va muammoni birgalikda hal qilamiz. Akkauntingizni ulab yoki tekshirmayman, buni oldin ham aytganman. Sababi esa 2 ta. Birinchisi, men sizga to'liq ishonaman. Ikkinchisi, boshqa akkaunt ochib yoki boshqacha yo'llar bilan yashirincha gaplashish variantlari bisyor, ulab olganim bilan boshqa usulda yashirincha gaplashsa bo'ladi. (Buni misol keltirib aytyapman, sizga aloqasi yo'q).</p>
+
+            <div class="highlight-text">
+                "Men esa sizga yigitlik, erkaklik lafzimni beraman: men sizga hech qachon xiyonat qilmayman. Siz uchun oxirigacha kurashaman. Yolg‘on munosabatlar yoki soxta so‘zlar menga kerak emas, chunki hammamizning Alloh oldida javob beradigan kunimiz bor. Agar ko‘nglingiz bo‘lmasa, buni hoziroq aytishingiz mumkin, sizni majburlamayman, tinch qo‘yaman."
+            </div>
+
+            <p>Men sizning holatingizni ham juda yaxshi tushunaman. Boshingizda ota-onangiz bor, menga ming va’da berganingiz bilan baribir taqdiringizni ko‘p jihatdan ular hal qilishadi. Sizni kimga turmushga berish yoki kimni ma’qul ko‘rish ularning ixtiyorida. Aynan mana shu narsani o‘ylaganim uchun ham, men mana shu ikki yil davomida bor kuchim bilan harakat qilaman. Oila qurishimiz uchun sharoitlarimizni yaxshilashga, sizni baxtli qilish uchun hamma narsani tayyorlashga intilaman. Sababi, kun kelib uydagilarim sovchilikka borishsa, rad javobini olishmasligi uchun. Axir har bir ota-ona qizini yaxshi sharoitga, yaxshi oilaga uzatishni xohlaydi-da. Men buni to'g'ri qabul qilaman. Men esa aynan mana shunday sharoitni yaratish uchun qo'limdan kelgan barcha narsani qilaman. Siz esa men tarafda tursangiz bo'ldi.</p>
+
+            <p>Nima uchun shu paytgacha hech kimni sevmaganman? Buning sababi juda oddiy: birinchisi — bor e’tiborim o‘qishda bo‘lgan bo‘lsa, ikkinchisi — hayotimda sizdek inson bo‘lmaganidir. To‘g‘ri, hech bir inson ideal emas, hammamiz xom sut emgan bandalarmiz. Qayerdadir xato qilganmiz yoki xato qilamiz, lekin men o‘z xohishimdagi va aynan o‘ylaganimdagi inson siz ekanligingizni bilaman. O‘z opamga, onamga qanday yomon narsani ravo ko‘rmasam, sizga ham xuddi shunday — hech qachon yomonlikni ravo ko‘rmayman.</p>
+
+            <p>Bularning hammasini chin yurakdan gapiryapman. Sizga erishish uchun qo‘limdan kelgan barcha narsani qilaman. Siz faqat men tarafda tursangiz, menga ishonsangiz bo‘ldi. Vaqti kelib uydagilaringiz sizdan rozilik so‘rashganda, samimiy ohangda "o‘zlaringiz bilasizlar, sizlar nima desangiz shu" deb qo‘ysangiz yetadi.</p>
+
+            <p>Niyatlar esa bisyor... Birgalikda qiladigan ishlarimiz hali juda ko‘p. Alloh yaratgan go‘zal mo‘jizalarni dunyo bo‘ylab o‘z ko‘zimiz bilan ko‘rishni, Allohning baytini ziyorat qilishni, ota-onalarimizni siz bilan birgalikda Haj safarlariga jo‘natishni niyat qilganman. Agar biz birlashsak va birga harakat qilsak, barchasiga, hammasiga inshaalloh birga erishamiz.</p>
+
+            <p>Lekin yana bir narsani iltimos qilaman. O'zingizni meni oldimda bamalol tutishingizni hohlardim, hech nimani yashirmay, uyalmay, tortinmay aytavering. Hol ahvol so'rash yoki qanaqadur savollariz bo'lsa so'rayvering. To'g'ri, qiz bola hech qachon birinchi qadamni tashlamaydi, lekin bu degani yozmaydi deganimas. Men esa sizdan o'zingizni holi tutib, bemalol suhbatlashishingizni hohlayman. Ikkalamiz ham oldin bunaqa vaziyatda bo'lmaganmiz ya'ni yozishib, sevishib ko'rmaganmiz. Shuning uchun bu vaziyatda tajribamiz yo'q. Lekin men siz bilan ko'proq gaplashishni hohlayman.</p>
+
+            <p>Ayni vaqtda sizga beroladigan eng katta narsam — bu mening ishonchim. Agar siz ham menga mana shu ishonchni bersangiz va bu yo‘lda men bilan birga bo‘lishga va’da bersangiz, yuqorida aytgan barcha gaplarimni amalga oshirish uchun jonimni beraman. Men sizga maqsadlarimni, istaklarimni va niyatlarimni aytdim.</p>
+
+            <p>Biz juda ham mashaqqatli, boshlash oson bo'lgan lekin chiroyli yakunlash qiyin bo'lgan yo'lga chiqdik. Oldimizda birga bo‘lishimiz uchun eng kamida 2 yil vaqt bor (maktabni bitirguningizcha). Mana shu vaqt ichida hammasi doim bir tekis, silliq ketadi deb aytolmayman. Turli xil sinovlar, qiyinchiliklar bo‘lishi mumkin janjal, tushunmovchilik yokida umuman boshqa narsa. Mana shunday holatlar bo'lsa ham o'zimizni qo'lga olib aql bilan ish qilishimiz kerak. Lekin biz birga bo‘lsak, bir-birimizga suyanib, qarshimizdan chiqadigan har qanday muammoga qarshi birgalikda kurashsak — albatta maqsadimizga yetamiz. Menga ishoning.</p>
+
+            <p>Shu sababli ham sizdan yana bir bor so‘rayman... Siz ham menga ishonasizmi? Mana shu yo‘lda men bilan birga bo‘lishga va’da berasizmi? Agar rozi bo‘lsangiz va va’da bersangiz, Alloh guvoh, hammasiga inshaalloh birgalikda erishamiz. Lekin agar kelajagingizni men bilan ko‘rmayotgan bo‘lsangiz, tortinmay hoziroq aytavering. Chunki yarim yo‘lga kelib uzilganidan ko‘ra, yo‘lga umuman chiqmagan ma’qul. Men bir o‘zim hech narsaga qaytaraman hech narsaga erisha olmayman, shuning uchun sizning fikringiz men uchun juda muhim.</p>
+
+            <p>Bu xabarni o'qigandan keyin yaxshilab o'ylab ko'rib menga to'g'risini ayting.</p>
+
+            <p>O‘ylaymanki, bu so‘zlarimni to‘g‘ri qabul qildingiz va meni tushundingiz. Sizning fikringizni, javobingizni kutaman.</p>
+
+        </div>
+    </div>
+
+    <script>
+        // Maxfiy kodni tekshirish funksiyasi
+        function checkCode() {
+            const codeInput = document.getElementById('passcode').value;
+            const correctCode = '08110507';
+            const errorText = document.getElementById('error-text');
+            const lockScreen = document.getElementById('lock-screen');
+            const letterScreen = document.getElementById('letter-screen');
+            const heartsContainer = document.getElementById('hearts');
+
+            if (codeInput === correctCode) {
+                // Agar kod to'g'ri bo'lsa, kirish ekranini silliq yashirish
+                lockScreen.style.opacity = '0';
+                setTimeout(() => {
+                    lockScreen.style.display = 'none';
+                    // Maktub sahifasini ko'rsatish
+                    letterScreen.style.display = 'block';
+                    setTimeout(() => {
+                        letterScreen.style.opacity = '1';
+                    }, 50);
+                    // Yurakchalar animatsiyasini ishga tushirish
+                    heartsContainer.style.display = 'block';
+                    createHearts();
+                }, 800);
+            } else {
+                // Kod xato kiritilsa xatolik matnini ko'rsatish
+                errorText.style.display = 'block';
+                document.getElementById('passcode').value = '';
+            }
+        }
+
+        // Tasodifiy uchib yuruvchi fon yurakchalari
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            const heartCount = 35;
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                container.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
